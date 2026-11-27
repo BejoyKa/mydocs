@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Dose — November 27, 2026</title>
+<style>
+  :root{color-scheme:light}
+  body{background:#faf9f5;color:#1a1a1a;font-family:Georgia,"Times New Roman",serif;margin:0;padding:0 24px 60px;line-height:1.5;font-size:16.5px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .masthead{text-align:center;border-top:4px double #1a1a1a;border-bottom:1px solid #1a1a1a;margin-top:28px;padding:18px 0 12px}
+  .masthead h1{font-size:54px;letter-spacing:1px;margin:0;font-weight:700}
+  .masthead p{margin:6px 0 0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+  h2{font-variant:small-caps;font-size:22px;letter-spacing:1px;margin:38px 0 18px;padding:6px 0;border-top:2px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px}
+  article{border-bottom:1px solid #1a1a1a;padding:0 0 14px;margin-bottom:16px}
+  details summary{cursor:pointer;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  h3{font-size:21px;line-height:1.25;margin:0 0 4px}
+  summary:hover h3{text-decoration:underline}
+  .meta{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:0 0 6px}
+  .crux{margin:0}
+  .more{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:6px 0 0;text-decoration:underline}
+  details[open] .more{display:none}
+  .detail{margin-top:12px;padding-top:10px;border-top:1px dotted #1a1a1a}
+  .detail p{margin:0 0 10px}
+  a{color:#1a1a1a}
+  .lead{border-bottom:2px solid #1a1a1a;padding-bottom:18px;margin:26px 0 8px}
+  .lead h3{font-size:40px;line-height:1.1}
+  .lead .crux{font-size:19px}
+  .lead .detail{column-count:2;column-gap:32px}
+  .lead .detail p{break-inside:avoid-column}
+  .watch ul{margin:0;padding-left:20px}
+  .watch li{margin-bottom:8px}
+  footer{margin-top:40px;border-top:4px double #1a1a1a;padding-top:10px;text-align:center;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  @media(max-width:700px){.masthead h1{font-size:36px}.lead h3{font-size:28px}.lead .detail{column-count:1}}
+
+  .masthead{position:relative}
+  .refresh{position:absolute;top:14px;right:0;text-align:right;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;max-width:300px}
+  .refresh button{font:inherit;text-transform:uppercase;background:#faf9f5;color:#1a1a1a;border:1px solid #1a1a1a;padding:8px 14px;cursor:pointer}
+  .refresh button:hover{background:#1a1a1a;color:#faf9f5}
+  .refresh button:disabled{opacity:.5;cursor:default;background:#faf9f5;color:#1a1a1a}
+  .refresh .msg{margin-top:6px;letter-spacing:.3px;line-height:1.4}
+  .refresh form{margin-top:8px;text-align:left;border:1px solid #1a1a1a;padding:10px;background:#faf9f5}
+  .refresh input[type=password]{width:100%;box-sizing:border-box;font-size:16px;padding:6px;border:1px solid #1a1a1a;background:#fff;color:#1a1a1a;margin:6px 0}
+  .refresh label.rem{display:block;margin:0 0 8px;letter-spacing:.3px}
+  .refresh .link{background:none;border:0;padding:0;text-decoration:underline;text-transform:none;letter-spacing:.3px;cursor:pointer}
+  .refresh .link:hover{background:none;color:#1a1a1a}
+  @media(max-width:700px){.refresh{position:static;max-width:none;text-align:center;margin-bottom:10px}}
+  .archlink{position:absolute;top:14px;left:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;text-decoration:none;border:1px solid #1a1a1a;padding:8px 14px}
+  .archlink:hover{background:#1a1a1a;color:#faf9f5}
+  @media(max-width:700px){.archlink{position:static;display:inline-block;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <a class="archlink" href="./">Archives</a>
+  <div class="refresh" id="refresh" hidden>
+    <button type="button" id="fetchBtn">Fetch latest news</button>
+    <div class="msg" id="fetchMsg" role="status" aria-live="polite"></div>
+    <form id="pwForm" hidden autocomplete="on">
+      Enter your refresh password.
+      <input type="text" name="username" value="daily-tech-dose" autocomplete="username" hidden>
+      <input type="password" id="pwInput" name="password" autocomplete="current-password" required>
+      <label class="rem"><input type="checkbox" id="pwRemember" checked> Remember on this device</label>
+      <button type="submit">Unlock &amp; fetch</button>
+      <button type="button" class="link" id="pwCancel">Cancel</button>
+    </form>
+  </div>
+  <h1>Daily Tech Dose</h1>
+  <p>Friday, November 27, 2026 &nbsp;·&nbsp; Coverage: Nov 22–Nov 27, 2026</p>
+</header>
+
+<!--CONTENT START-->
+<!-- LEAD -->
+<article class="lead">
+  <details>
+    <summary>
+      <p class="meta">Nvidia (SEC filing) · Al Jazeera · Deadline · TechCrunch · NBC News · The National · Nvidia · Leadership · Update · Nov 23–25</p>
+      <h3>Nvidia Reinstates Jensen Huang as CEO 11 Days After He Resigned, Citing Input From "Senior Levels" of the US Government; He Still Faces Congress on December 1 and 3</h3>
+      <p class="crux">What's new since last edition: last week the board said it would not bring Huang back. On November 23 it voted unanimously to reinstate him, and Colette Kress returns to the CFO role. Lawmakers in both parties say his return changes nothing about the hearings.</p>
+      <p class="more">Read more</p>
+    </summary>
+    <div class="detail">
+      <p>On November 23, Nvidia said its board had voted unanimously to reinstate Jensen Huang as president, CEO and director, effective immediately. According to the company's filing, the vote came after a series of meetings with Huang, after which the board was "satisfied" with his candor. The board said it had received input from senior levels of the US government and was confident his return poses no national security risk. A committee of independent directors will continue investigating claims that Huang was the target of a foreign intelligence effort. Al Jazeera reports that President Trump praised the decision on Truth Social. Senator Elizabeth Warren called it "reckless." The Senate Banking Committee has scheduled a public hearing on December 3 with Huang as the only witness, and export controls will be the main focus. TechCrunch notes that three House committees will hold closed-door interviews with Huang on December 1. NBC reports that general counsel Tim Teter will also appear. The National notes it is still unclear whether Huang will testify under oath.</p>
+      <p><strong>Impact on the tech industry:</strong> Hyperscalers and neoclouds ordering Vera Rubin systems no longer face uncertainty about who leads Nvidia. But a comeback arranged with help from the White House ties Nvidia's China and export policy more closely to Washington politics. Watch the two hearings, the findings of the independent committee, and whether Kress's tighter approach to financing partners continues now that Huang is back.</p>
+      <p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm">Read source: Nvidia (SEC filing)</a> · <a href="https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo">Al Jazeera</a> · <a href="https://deadline.com/2026/11/nvidia-reinstates-jensen-huang-ceo-1237231532/">Deadline</a> · <a href="https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/">TechCrunch</a> · <a href="https://www.nbcnews.com/politics/congress/congress-criticism-jensen-huang-nvidia-reinstated-ceo-trump-rcna610926">NBC News</a> · <a href="https://www.thenationalnews.com/future/technology/2026/11/25/when-will-jensen-huang-testify-in-congress/">The National</a></p>
+    </div>
+  </details>
+</article>
+
+<!-- AI -->
+<h2>AI Innovations</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">Unite.AI · Towards AI · Google DeepMind · Research · Nov 23</p>
+    <h3>Google DeepMind's Gemini 4 Agent Teams Find Cheaper Quantum Algorithms, and the Lean Theorem Prover Verifies Each One</h3>
+    <p class="crux">Formal proof stands in for testing on circuits too large to simulate. Across five problems, DeepMind reports an 11.8-fold cost reduction for a fusion simulation and a routine that is 290 times cheaper.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>On November 23, Google DeepMind presented research in which teams of Gemini 4 agents designed lower-cost quantum programs for five problems, with every result checked by the Lean theorem prover. Unite.AI explains why that matters. Candidate circuits with hundreds or thousands of qubits generally cannot be tested on classical simulators or on today's quantum processors, so DeepMind treats each proposed circuit as a mathematical object and proves that it is correct. Its largest scientific gain, developed with Google Quantum AI, was an 11.8-fold reduction in the estimated cost of a fusion simulation. Towards AI highlights a separate routine that became 290 times cheaper. It also cites an independent review finding that most of that gain came from a stage that classical simulation could have checked. The paper, "Discovering formally verified quantum programs with AI," first appeared on arXiv on November 6. The November 23 blog post is its official presentation.</p>
+      <p><strong>Impact on the tech industry:</strong> Pairing AI agents with formal proof is a credible way to use AI in science where results can't be tested directly, and it could cut the hardware needed for useful quantum chemistry and fusion work. That helps Google Quantum AI, IBM and the hybrid quantum-GPU efforts covered last edition. Watch for independent replication and for the same agent-plus-prover method appearing in chip design and verified software.</p>
+    <p><a href="https://www.unite.ai/google-deepmind-agent-teams-discover-lean-verified-quantum-algorithms/">Read source: Unite.AI</a> · <a href="https://pub.towardsai.net/google-deepminds-agents-made-a-quantum-routine-290x-cheaper-7a2bfdd638db">Towards AI</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">The Next Web · TechSpot · Character.AI · Regulation &amp; Privacy · Nov 24–27</p>
+    <h3>42 State Attorneys General Ask a Bankruptcy Court to Block Character.AI's December 1 Sale of More Than 21 Million Users' Private Chats</h3>
+    <p class="crux">The bipartisan coalition says the sale would hand intimate conversations, including those of 2.1 million minors, to a buyer with no limits on how it uses them. They want children's chats excluded at minimum.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>California Attorney General Rob Bonta said on November 24 that a coalition of 42 attorneys general from both parties is asking the bankruptcy court to stop Character.AI from auctioning users' chat histories. The Next Web reports that the sale covers more than 21 million US accounts and is scheduled for December 1. The archive includes chats of 2.1 million minors and the risk scores Character.AI assigned to flagged users. The states say some of the conversations involve AI characters drawing children and adults into explicit sexual exchanges. Character.AI filed for bankruptcy in October. The Next Web reports that the company has disclosed New York investment firm Octave Advisors as the backer of a bidder called Smirks. TechSpot notes that the states' main objection is how the sale is structured. Nothing in the plan requires a buyer to honor Character.AI's existing privacy policy. The states are asking for limits on use and a way for users to delete their chats before any transfer.</p>
+    <p><strong>Impact on the tech industry:</strong> This is the first major test of whether conversation logs from failed AI companies can be sold as assets. The outcome will affect how investors value chat data at companion apps and how OpenAI, Meta and Google write their privacy terms. It also adds to the state-level pressure that followed Oregon's suit against OpenAI. Watch the court's ruling before December 1 and any carve-out for minors' data.</p>
+    <p><a href="https://thenextweb.com/news/character-ai-chats-auction-attorneys-general-bankruptcy">Read source: The Next Web</a> · <a href="https://www.techspot.com/news/114731-42-state-attorneys-general-move-block-characterai-sale.html">TechSpot</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- DISRUPTIVE -->
+<h2>Emerging &amp; Disruptive Tech</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">CNBC · CNN · SpaceX · Space Compute · Nov 25–26</p>
+    <h3>FCC Authorizes SpaceX to Launch Up to 1 Million "Starmind" Satellites for Orbital AI Data Centers, Over Objections From Amazon</h3>
+    <p class="crux">FCC Chairman Brendan Carr announced the approval on November 25. Amazon's Kuiper unit, Viasat and the American Astronomical Society had petitioned against it. SpaceX's own IPO filing called the technology "unproven."</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>The Federal Communications Commission has authorized SpaceX to deploy up to 1 million AI computing satellites, Chairman Brendan Carr announced on Wednesday, November 25. CNBC reports that the FCC's filing acknowledges a large volume of public comments, including petitions to deny from Kuiper Systems (Amazon Leo), Viasat and the American Astronomical Society. In a March petition, Amazon had called the Starmind project a "lofty ambition rather than a real plan," and it declined to comment on the approval. According to CNN, the FCC said the orbital compute modules will help meet rapidly growing demand for AI computing power and will process data for use on Earth. SpaceX told regulators that near-constant solar power would make the satellites highly cost- and energy-efficient. CNN also notes that SpaceX warned in its June IPO filing that orbital data centers rely on unproven technologies and may not become commercially viable.</p>
+    <p><strong>Impact on the tech industry:</strong> SpaceX now has regulatory approval for compute in orbit, a possible alternative for AI capacity as power and land on Earth become bottlenecks for hyperscalers. Competitors in orbital spectrum, such as Amazon Leo, face more crowding. Astronomers' concerns about the night sky will likely grow. Watch for launch schedules, which chips and customers SpaceX names, and any challenge to the FCC decision.</p>
+    <p><a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">Read source: CNBC</a> · <a href="https://www.cnn.com/2026/11/26/business/spacex-satellites-space-data-centers-intl">CNN</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">The Washington Post · SecurityWeek (AP) · CP24 (Reuters) · Hipther · Cybersecurity · Nov 24–25</p>
+    <h3>Hackers Breach Unclassified CIA and ODNI Systems, Including an Open-Source Intelligence Platform; Broadcom Patches a Critical vCenter Authentication Bypass</h3>
+    <p class="crux">The intelligence agencies say no classified systems were affected, but the attacker and the extent of the stolen data are unknown. The same week brought a critical VMware fix and a week-long outage of Colorado's digital ID app.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>The CIA and the Office of the Director of National Intelligence recently discovered a breach of unclassified but sensitive networks, The Washington Post reported on November 24, citing two people familiar with the matter. Reuters, via CP24, reports that the New York Times broke the story and that information at other government agencies was also believed to be exposed. ODNI said there were "no disruptions to critical capabilities or classified systems." According to an AP source quoted by SecurityWeek, the breached system handles open-source intelligence, meaning data collected from the internet, commercial satellites and data brokers. The source said the issue has been resolved, but it is not clear what was taken or who was responsible. Separately, Hipther's November 25 roundup cites The Hacker News: Broadcom released security updates for several VMware products, including a fix for CVE-2026-123903, a critical authentication bypass in VMware Directory Service that affects vCenter. Colorado's myColorado app had been offline for nearly a week after a breach.</p>
+    <p><strong>Impact on the tech industry:</strong> A breach at US intelligence agencies will speed up federal zero-trust spending, which supports the CrowdStrike–Zscaler deal, and will draw closer scrutiny of commercial data brokers that feed open-source intelligence systems. Enterprises running vCenter face another urgent patch cycle. Watch for attribution, a CISA advisory, and any vendor named as the entry point.</p>
+    <p><a href="https://www.washingtonpost.com/national-security/2026/11/24/hackers-breach-cia-unclassified-computer-system/">Read source: The Washington Post</a> · <a href="https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/">SecurityWeek (AP)</a> · <a href="https://www.cp24.com/news/world/2026/11/24/us-cia-odni-suffer-cybersecurity-breach-of-some-unclassified-information-nyt-reports/">CP24 (Reuters)</a> · <a href="https://hipther.com/news/2026/11/25/162096/cybersecurity-roundup-partnerships-funding-and-emerging-threats-november-25-2026-cia-odni-vmware-vce">Hipther</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- VENDOR -->
+<h2>Vendor Releases &amp; Announcements</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">SiliconANGLE · CNBC · Current Logic · TradingView (GuruFocus) · 24/7 Wall St. · Dell · HP · Earnings · Nov 24–25</p>
+    <h3>Dell Posts a Record $132.3 Billion AI Backlog, With Most New Orders for Nvidia's Vera Rubin, Yet the Stock Falls; HP Beats but Gives No PC Outlook</h3>
+    <p class="crux">Dell's AI server revenue rose 291% to $22 billion, and it raised its full-year AI server forecast to $78 billion. Investors sold the stock anyway, because worries about margins and how long the AI cycle lasts outweighed the demand numbers.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Dell reported fiscal third-quarter results on November 24. Revenue was $54.94 billion and adjusted EPS was $9.45, against LSEG estimates of $49.32 billion and $6.59, CNBC reports. Dell booked $60.2 billion of AI orders and ended the quarter with a record $132.3 billion AI backlog. It raised its fiscal 2027 revenue guidance to $202 billion from $192 billion and added $25 billion to its buyback, Current Logic and GuruFocus report. 24/7 Wall St. says COO Jeff Clarke told analysts most new orders are for Nvidia's Vera Rubin NVL72, and that the CFO guided fourth-quarter AI server revenue to about $23.5 billion. Dell shares fell about 12% in regular trading on November 24 and another 8.7% early on November 25. HP's adjusted EPS of 83 cents and revenue of $16 billion both beat estimates. SiliconANGLE reports that its after-hours rally faded within an hour because HP gave no guidance on a PC recovery.</p>
+    <p><strong>Impact on the tech industry:</strong> Orders confirm Vera Rubin demand regardless of Nvidia's leadership drama. But the market is now pricing in doubts about margins and delivery, which hurts Supermicro, HPE and power-equipment suppliers. PC makers are squeezed as AI demand absorbs memory supply. Watch the timing of Dell's Q4 shipments, DRAM pricing, and any customer delays.</p>
+    <p><a href="https://siliconangle.com/2026/11/24/dell-and-hp-beat-expectations-but-their-fortunes-are-diverging-as-ai-dynamics-crush-the-pc-market/">Read source: SiliconANGLE</a> · <a href="https://www.cnbc.com/2026/11/25/stocks-moving-the-most-today-live-updates.html">CNBC</a> · <a href="https://currentlogic.substack.com/p/the-morning-brief-november-25-2026">Current Logic</a> · <a href="https://www.tradingview.com/news/gurufocus:ec05adf35094b:0-dell-technologies-stocks-drop-8-69-despite-132-3-billion-ai-backlog/">TradingView (GuruFocus)</a> · <a href="https://247wallst.com/investing/2026/11/25/most-of-dells-new-ai-server-orders-are-now-for-nvidias-vera-rubin/">24/7 Wall St.</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Workday (SEC filing) · Benzinga · GuruFocus · Workday · Earnings · Update · Nov 24–25</p>
+    <h3>Workday Beats Estimates as AI Products Bring In Nearly $150 Million of New Contract Value, but Analysts Cut Targets on 13% Subscription Growth</h3>
+    <p class="crux">What's new since last edition: Workday, among the SaaS stocks that fell during Anthropic's IPO week, reported 12.8% subscription growth and a $51 million restructuring charge. Analysts lowered price targets, though the stock edged up the next day.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Workday reported its fiscal 2027 third-quarter results on November 24. Total revenue was $2.705 billion, up 11.2%, and subscription revenue was $2.532 billion, up 12.8%, according to its 8-K. Non-GAAP operating margin rose to 31.4% from 28.5%. GAAP operating income included $51 million of restructuring charges. Twelve-month subscription backlog was $9.216 billion, up 12.3%, and the company repurchased $750 million of stock. Benzinga reports that adjusted EPS of $2.82 beat the $2.74 consensus. CEO Aneel Bhusri said AI products generated nearly $150 million in new annual contract value, more than three times the figure a year earlier. Workday expects fiscal 2027 subscription revenue of $9.96 billion, up 13%. Piper Sandler cut its price target to $185 and BMO to $215. The shares rose about 2% on November 25. GuruFocus notes that investors remain concerned about slowing growth in the core subscription business.</p>
+    <p><strong>Impact on the tech industry:</strong> Workday shows AI agents can bring in new revenue, but not yet enough to restore growth in seat-based HR and finance software. That is the same problem facing Salesforce and ServiceNow as investors put money into frontier labs. Watch whether AI contract value grows faster than core subscription growth slows, and Salesforce's results next.</p>
+    <p><a href="https://www.sec.gov/Archives/edgar/data/0001327811/000132781126000057/wday-10312026x991.htm">Read source: Workday (SEC filing)</a> · <a href="https://www.benzinga.com/analyst-stock-ratings/price-target/26/11/63638472/workday-analysts-lower-their-forecasts-after-q3-results">Benzinga</a> · <a href="https://www.gurufocus.com/news/9220564/workday-wday-q3-earnings-spotlight-ai-gains-amid-mixed-outlook">GuruFocus</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- M&A -->
+<h2>Mergers, Acquisitions &amp; Funding</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">CrowdStrike (SEC filing) · CNBC · Cybersecurity Dive · ABC News (AP) · The Paypers · CrowdStrike · Zscaler · Nov 23</p>
+    <h3>CrowdStrike Agrees to Buy Zscaler for $43.9 Billion in Stock, the Largest Cybersecurity Deal on Record, Entering Network Security</h3>
+    <p class="crux">Zscaler shareholders get 1.135 CrowdStrike shares for each of theirs, a 34% premium. CrowdStrike shares fell as much as 12% and Zscaler's rose about 18%. Jay Chaudhry will keep running Zscaler and join CrowdStrike's board.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>CrowdStrike and Zscaler announced a definitive agreement on November 23 for CrowdStrike to buy Zscaler in an all-stock deal valuing Zscaler at about $43.9 billion. Cybersecurity Dive says that works out to $260 per share based on Friday's closing prices, and ABC News (AP) puts the premium at 34%. The Paypers cites Reuters calling it the largest acquisition ever in cybersecurity. CrowdStrike shareholders will own about 84.1% of the combined company. CrowdStrike's filing says the deal takes it into network security, the largest single segment of the security market, by adding Zscaler's Zero Trust Exchange. It also gives CrowdStrike about 8,000 Zscaler customers that don't yet use its products. CrowdStrike expects the deal to expand its addressable market by more than $185 billion by 2029. CNBC reports CrowdStrike fell 9% on Monday and Zscaler rose nearly 18%, and analysts see the deal as narrowing CrowdStrike's gap with Palo Alto Networks. The companies will operate separately until the deal closes.</p>
+    <p><strong>Impact on the tech industry:</strong> The deal combines endpoint and SASE security, which puts pressure on Palo Alto, Netskope, Cloudflare and Fortinet to respond and could prompt more deals among mid-sized security vendors. Buyers gain a single platform but lose a vendor to play off against another on price. Watch antitrust review, customers leaving during integration, and whether Palo Alto makes a counter-move.</p>
+    <p><a href="https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm">Read source: CrowdStrike (SEC filing)</a> · <a href="https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-aquisition-ai-cyberattacks.html">CNBC</a> · <a href="https://www.cybersecuritydive.com/news/crowdstrike-acquire-zscaler-439-billion-turbulent-threat/875477/">Cybersecurity Dive</a> · <a href="https://abcnews.com/Business/wireStory/crowdstrike-acquire-zscaler-44-billion-deal-create-cybersecurity-138373706">ABC News (AP)</a> · <a href="https://thepaypers.com/mergers-aquisitions-and-investments/news/crowdstrike-to-acquire-zscaler-in-usd-439-billion-all-stock-deal">The Paypers</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Bloomberg · SCommerce · Analytics Insight · join.dev · Deals Roundup · Nov 23–25</p>
+    <h3>Deals Roundup: Sierra Raises $1.75 Billion at a $30 Billion Valuation, Double Its May Price; Marlowe Reaches $1.15 Billion; Amazon Buys Decart's Optimization Stack</h3>
+    <p class="crux">Bret Taylor's customer-service agent company led a week of AI deals. Startups selling AI applications, not just model labs, are still drawing large rounds despite the November sell-off.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Bloomberg reported on November 23 that Sierra, the AI customer-service company co-founded by Bret Taylor and Clay Bavor, is finalizing a round of more than $1.75 billion at a $30 billion valuation. Lightspeed and Greenoaks lead the round, with Benchmark, Sequoia, GV and Tiger Global returning. SCommerce notes the valuation has doubled since May, when Sierra raised $950 million at more than $15 billion. Analytics Insight's weekly roundup reports that Marlowe raised $277 million on November 25 at a $1.15 billion valuation, and that Indian enterprise-AI startup AidenAI raised $32 million led by A91 Partners on November 24. According to join.dev, Amazon announced on November 23 that it will acquire Decart's Optimization Stack technology and bring the founders and technical team to Amazon. Terms were not disclosed.</p>
+    <p><strong>Impact on the tech industry:</strong> Sierra's valuation shows investors betting that specialized agent companies can hold their ground against both the model labs and Salesforce's Agentforce in customer service, the first large business function where AI agents are being deployed. Contact-center vendors such as Genesys, NICE and Five9 face pressure on prices. Amazon's acqui-hire shows hyperscalers buying inference-efficiency talent ahead of re:Invent. Watch Sierra's disclosed revenue and further agent-company rounds.</p>
+    <p><a href="https://www.bloomberg.com/news/articles/2026-11-23/bret-taylor-s-sierra-finalizing-more-than-1-75-billion-round">Read source: Bloomberg</a> · <a href="https://www.scommerce.com/sierra-funding-round/">SCommerce</a> · <a href="https://www.analyticsinsight.net/news/weekly-startup-funding-roundup-sierra-raises-usd-175-billion-marlowe-usd-277-million">Analytics Insight</a> · <a href="https://join.dev/news/ai/2026-11-25/">join.dev</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- WATCH -->
+<h2>Watch List</h2>
+<div class="watch">
+<ul>
+  <li><strong>China's new AI labs:</strong> Researchers leaving Alibaba and ByteDance are founding specialist labs. About 300 early-stage Chinese AI startups have raised a record 26 billion yuan ($3.9 billion) this year, according to ITjuzi data. (<a href="https://www.bloomberg.com/news/articles/2026-11-23/the-chinese-ai-aspirants-drawing-big-bets-to-take-on-deepseek">Bloomberg, Nov 23</a>)</li>
+  <li><strong>India AI funding:</strong> Tracxn data show Indian AI startup funding nearly doubled to $1.6 billion, though the number of deals fell 42%. Google launched its Momentum program for Indian AI startups. (<a href="https://aienews.org/digest/2026-11-23/">AI News Hub, Nov 23</a> · <a href="https://aienews.org/digest/2026-11-24/">AI News Hub, Nov 24</a>)</li>
+  <li><strong>Megaspeed blacklisted:</strong> The US added Singapore's Megaspeed, the company at the center of the Huang affair, to its blacklist (Reported). (<a href="https://bitdigest.substack.com/p/tuesday-november-24-2026">BitDigest citing Reuters, Nov 24</a>)</li>
+  <li><strong>Agents that ship code:</strong> Anthropic launched Claude Ship, which includes PR Steward and Claude Approvals in beta. OpenAI and Cisco open-sourced Shirudo, which uses eBPF "shields" to block exploits until a patch is applied. (<a href="https://samonai.substack.com/p/ai-brief-november-24-2026">Sam on AI, Nov 24</a>)</li>
+  <li><strong>ChatGPT usage limits:</strong> OpenAI is moving ChatGPT's Chat and Work modes onto a single shared usage limit, starting with some Pro users, and is piloting Private Inference for sensitive business workloads. (<a href="https://samonai.substack.com/p/ai-brief-november-26-2026">Sam on AI, Nov 26</a> · <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026">The Neuron, Nov 26</a>)</li>
+  <li><strong>Google for agents:</strong> Workspace MCP servers and the official CLI reached general availability, and DeepMind launched the "Humanity's First Exam" reliability benchmark. (<a href="https://join.dev/news/ai/2026-11-25/">join.dev, Nov 25</a>)</li>
+  <li><strong>Memory pricing:</strong> Micron fell 6% before the market opened after TrendForce lowered its DRAM pricing forecast, and Nvidia, Dell and Workday were each down more than 5% in the same session. (<a href="https://currentlogic.substack.com/p/the-morning-brief-november-25-2026">Current Logic, Nov 25</a>)</li>
+  <li><strong>Consumer AI:</strong> Meta added its Muse agent to Instagram DMs, and Tidal will remove millions of fully AI-generated tracks. (<a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-25-2026/">The Neuron, Nov 25</a>)</li>
+  <li><strong>Global AI governance:</strong> UN Secretary-General Guterres urged member states to open talks on a global framework for AI risk, and India warned against using AI to gain strategic advantage over other countries. (<a href="https://bitdigest.substack.com/p/tuesday-november-24-2026">BitDigest, Nov 24</a> · <a href="https://emergent.sh/news/india-calls-inclusive-ai-governance-warns">Emergent, Nov 25</a>)</li>
+</ul>
+</div>
+<!--CONTENT END-->
+<footer>Daily Tech Dose · Generated Nov 27, 2026 11:12 AM EST by Claude · <a href="./">Past editions</a> · Items marked "Reported" or "Rumor" are unconfirmed</footer>
+</div>
+<script>
+(function(){
+  var OWNER='BejoyKa', REPO='mydocs', WF='daily-refresh.yml', KEY='dtd_gh_token';
+  var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/actions/workflows/'+WF;
+  var GH_PAGE='https://github.com/'+OWNER+'/'+REPO+'/actions/workflows/'+WF;
+  var box=document.getElementById('refresh');
+  if(!box || /\/archive\//.test(location.pathname)) return;   // only on today's page
+  box.hidden=false;
+  var btn=document.getElementById('fetchBtn'), msg=document.getElementById('fetchMsg'),
+      form=document.getElementById('pwForm'), pw=document.getElementById('pwInput'),
+      remember=document.getElementById('pwRemember');
+  var token='';
+  function saved(){ try{return localStorage.getItem(KEY)||'';}catch(e){return '';} }
+  function save(v){ try{ v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch(e){} }
+  function say(html){ msg.innerHTML=html; }
+  function sleep(ms){ return new Promise(function(r){setTimeout(r,ms);}); }
+  function b64(s){ return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);}); }
+  function gh(url,opt){
+    opt=opt||{}; opt.headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
+    return fetch(url,opt);
+  }
+  function stamp(doc){ var f=doc.querySelector('footer'); return f?f.textContent:''; }
+  var before=stamp(document);
+
+  async function unlock(password){
+    var r=await fetch('refresh-key.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('refresh-key.json is missing from the site');
+    var k=await r.json();
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(k.salt),iterations:k.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    try{
+      var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(k.iv)},aes,b64(k.ct));
+    }catch(e){ return ''; }                   // wrong password
+    return new TextDecoder().decode(pt);
+  }
+
+  function ask(){ form.hidden=false; pw.focus(); }
+  document.getElementById('pwCancel').onclick=function(){ form.hidden=true; say(''); };
+  form.onsubmit=async function(ev){
+    ev.preventDefault();
+    say('Unlocking...');
+    try{
+      var t=await unlock(pw.value);
+      if(!t){ say('Wrong password.'); pw.select(); return; }
+      token=t; if(remember.checked) save(t);
+      pw.value=''; form.hidden=true; run();
+    }catch(e){ say('Could not unlock: '+e.message); }
+  };
+  btn.onclick=function(){ token=token||saved(); token?run():ask(); };
+
+  async function run(){
+    btn.disabled=true;
+    var t0=Date.now(), since=new Date(t0-60000).toISOString();
+    function el(){ var s=Math.round((Date.now()-t0)/1000); return Math.floor(s/60)+'m '+('0'+s%60).slice(-2)+'s'; }
+    try{
+      say('Starting...');
+      var r=await gh(API+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+      if(r.status===401||r.status===403||r.status===404){
+        var why=''; try{ why=(await r.json()).message||''; }catch(e){}
+        token=''; save(''); btn.disabled=false;
+        say('GitHub refused the token ('+r.status+(why?': '+why.replace(/</g,'&lt;'):'')+'). '+
+          (r.status===401?'The token is invalid or expired.':r.status===404?'The token cannot see the mydocs repository.':'The token is missing the Actions: Read and write permission on mydocs.')+
+          ' Make a new token and refresh-key.json.');
+        return;
+      }
+      if(r.status!==204) throw new Error('GitHub said '+r.status);
+      var run=null;
+      for(var i=0;i<20 && !run;i++){            // find the run we just started
+        await sleep(3000);
+        var lr=await (await gh(API+'/runs?event=workflow_dispatch&per_page=5&created=%3E%3D'+since)).json();
+        run=(lr.workflow_runs||[])[0]||null;
+      }
+      if(!run) throw new Error('could not find the started run');
+      var link=' <a href="'+run.html_url+'" target="_blank" rel="noopener">details</a>';
+      while(run.status!=='completed'){
+        say('Claude is researching and writing today\'s edition... '+el()+link+'<br>Usually 3 to 10 minutes.');
+        await sleep(10000);
+        run=await (await gh(run.url)).json();
+      }
+      if(run.conclusion!=='success'){
+        btn.disabled=false;
+        return say('The refresh failed ('+run.conclusion+'). The current edition is unchanged.'+link);
+      }
+      for(var j=0;j<40;j++){                     // wait for GitHub Pages to publish
+        say('Edition written. Publishing the page... '+el());
+        await sleep(10000);
+        try{
+          var html=await (await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text();
+          var doc=new DOMParser().parseFromString(html,'text/html');
+          if(stamp(doc)&&stamp(doc)!==before){ say('Done. Loading the new edition...'); location.replace(location.pathname+'?t='+Date.now()); return; }
+        }catch(e){}
+      }
+      btn.disabled=false; say('The edition was written but the page has not updated yet. Reload in a minute.');
+    }catch(e){
+      btn.disabled=false;
+      say('Could not refresh: '+e.message+'. You can also <a href="'+GH_PAGE+'" target="_blank" rel="noopener">run it on GitHub</a>.');
+    }
+  }
+  var forget=document.createElement('div');
+  forget.innerHTML='<button type="button" class="link">forget on this device</button>';
+  forget.firstChild.onclick=function(){ token=''; save(''); say('Forgotten on this device.'); forget.hidden=true; };
+  forget.hidden=!saved(); box.appendChild(forget);
+})();
+</script>
+</body>
+</html>
