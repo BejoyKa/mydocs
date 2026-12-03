@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Dose — December 3, 2026</title>
+<style>
+  :root{color-scheme:light}
+  body{background:#faf9f5;color:#1a1a1a;font-family:Georgia,"Times New Roman",serif;margin:0;padding:0 24px 60px;line-height:1.5;font-size:16.5px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .masthead{text-align:center;border-top:4px double #1a1a1a;border-bottom:1px solid #1a1a1a;margin-top:28px;padding:18px 0 12px}
+  .masthead h1{font-size:54px;letter-spacing:1px;margin:0;font-weight:700}
+  .masthead p{margin:6px 0 0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+  h2{font-variant:small-caps;font-size:22px;letter-spacing:1px;margin:38px 0 18px;padding:6px 0;border-top:2px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px}
+  article{border-bottom:1px solid #1a1a1a;padding:0 0 14px;margin-bottom:16px}
+  details summary{cursor:pointer;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  h3{font-size:21px;line-height:1.25;margin:0 0 4px}
+  summary:hover h3{text-decoration:underline}
+  .meta{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:0 0 6px}
+  .crux{margin:0}
+  .more{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:6px 0 0;text-decoration:underline}
+  details[open] .more{display:none}
+  .detail{margin-top:12px;padding-top:10px;border-top:1px dotted #1a1a1a}
+  .detail p{margin:0 0 10px}
+  a{color:#1a1a1a}
+  .lead{border-bottom:2px solid #1a1a1a;padding-bottom:18px;margin:26px 0 8px}
+  .lead h3{font-size:40px;line-height:1.1}
+  .lead .crux{font-size:19px}
+  .lead .detail{column-count:2;column-gap:32px}
+  .lead .detail p{break-inside:avoid-column}
+  .watch ul{margin:0;padding-left:20px}
+  .watch li{margin-bottom:8px}
+  footer{margin-top:40px;border-top:4px double #1a1a1a;padding-top:10px;text-align:center;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  @media(max-width:700px){.masthead h1{font-size:36px}.lead h3{font-size:28px}.lead .detail{column-count:1}}
+
+  .masthead{position:relative}
+  .refresh{position:absolute;top:14px;right:0;text-align:right;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;max-width:300px}
+  .refresh button{font:inherit;text-transform:uppercase;background:#faf9f5;color:#1a1a1a;border:1px solid #1a1a1a;padding:8px 14px;cursor:pointer}
+  .refresh button:hover{background:#1a1a1a;color:#faf9f5}
+  .refresh button:disabled{opacity:.5;cursor:default;background:#faf9f5;color:#1a1a1a}
+  .refresh .msg{margin-top:6px;letter-spacing:.3px;line-height:1.4}
+  .refresh form{margin-top:8px;text-align:left;border:1px solid #1a1a1a;padding:10px;background:#faf9f5}
+  .refresh input[type=password]{width:100%;box-sizing:border-box;font-size:16px;padding:6px;border:1px solid #1a1a1a;background:#fff;color:#1a1a1a;margin:6px 0}
+  .refresh label.rem{display:block;margin:0 0 8px;letter-spacing:.3px}
+  .refresh .link{background:none;border:0;padding:0;text-decoration:underline;text-transform:none;letter-spacing:.3px;cursor:pointer}
+  .refresh .link:hover{background:none;color:#1a1a1a}
+  @media(max-width:700px){.refresh{position:static;max-width:none;text-align:center;margin-bottom:10px}}
+  .archlink{position:absolute;top:14px;left:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;text-decoration:none;border:1px solid #1a1a1a;padding:8px 14px}
+  .archlink:hover{background:#1a1a1a;color:#faf9f5}
+  @media(max-width:700px){.archlink{position:static;display:inline-block;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <a class="archlink" href="./">Archives</a>
+  <div class="refresh" id="refresh" hidden>
+    <button type="button" id="fetchBtn">Fetch latest news</button>
+    <div class="msg" id="fetchMsg" role="status" aria-live="polite"></div>
+    <form id="pwForm" hidden autocomplete="on">
+      Enter your refresh password.
+      <input type="text" name="username" value="daily-tech-dose" autocomplete="username" hidden>
+      <input type="password" id="pwInput" name="password" autocomplete="current-password" required>
+      <label class="rem"><input type="checkbox" id="pwRemember" checked> Remember on this device</label>
+      <button type="submit">Unlock &amp; fetch</button>
+      <button type="button" class="link" id="pwCancel">Cancel</button>
+    </form>
+  </div>
+  <h1>Daily Tech Dose</h1>
+  <p>Thursday, December 3, 2026 &nbsp;·&nbsp; Coverage: Nov 28–Dec 3, 2026</p>
+</header>
+
+<!--CONTENT START-->
+<!-- LEAD -->
+<article class="lead">
+  <details>
+    <summary>
+      <p class="meta">NPR · CNBC · Fox News · ABC News · CBS News · Yahoo Finance · Al Jazeera · AI Weekly (Bloomberg) · Sam on AI (TechCrunch) · Nvidia · Congress · Update · Nov 30–Dec 3</p>
+      <h3>Huang Faces Congress: House Committee Chair Accuses Him of "Willful Blindness" and Lawmakers Say He Admitted Chips Reached China; Senate Committee Votes to Subpoena Lutnick</h3>
+      <p class="crux">What's new since last edition: the hearings we flagged took place this week. Huang answered questions under oath for nearly 12 hours in a closed-door House interview, and lawmakers from both parties criticized his answers in a public Senate hearing on December 3. Nvidia has added compliance and security chiefs and is requiring GPU monitoring at neoclouds outside the US.</p>
+      <p class="more">Read more</p>
+    </summary>
+    <div class="detail">
+      <p>On December 1, Jensen Huang answered questions under oath for nearly 12 hours from the House Foreign Affairs Committee and the China Select Committee, NPR reports. He told them his relationship with a Chinese business executive had not compromised national security and that Nvidia complies with export law. Foreign Affairs chair Brian Mast said Huang showed "willful blindness," and Fox reports that Mast said Huang's most frequent answers were "I do not recall" and "I don't know." Ranking Democrat Gregory Meeks said Huang admitted under oath that some Nvidia chips had been diverted to China (Reported). After general counsel Tim Teter's interview on December 2, Meeks said Teter told lawmakers that Nvidia had no one really in charge of compliance, CNBC reports. On November 30, Nvidia named a chief compliance officer and a chief security officer. It also said neocloud customers outside the US must run Fleet Intelligence, its GPU-monitoring software. At the Senate Banking hearing on December 3, which ran nearly four hours, CBS reports that Huang said Trump "got no deal to get my job back." At the end of the hearing, the committee voted to subpoena Commerce Secretary Howard Lutnick.</p>
+      <p><strong>Impact on the tech industry:</strong> The question has shifted from whether Huang keeps his job to how well Nvidia enforces export compliance. Requiring Fleet Intelligence means Asian and Middle Eastern neoclouds now have to run monitoring software after their GPUs are deployed. With Lutnick under subpoena, the Commerce Department's licensing decisions are also under examination. Watch for the House transcripts, Lutnick's testimony, and whether chip-tracking language is added to the defense bill.</p>
+      <p><a href="https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings">Read source: NPR</a> · <a href="https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html">CNBC</a> · <a href="https://www.foxnews.com/live-news/nvidia-jensen-huang-ai-trump-december-2">Fox News</a> · <a href="https://abcnews.com/Politics/cross-party-bickering-precedes-nvidia-ceo-jensen-huangs/story?id=138536744">ABC News</a> · <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/">CBS News</a> · <a href="https://finance.yahoo.com/technology/live/nvidia-ceo-testimony-live-jensen-huang-appears-before-senate-banking-committee-120000965.html">Yahoo Finance</a> · <a href="https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways">Al Jazeera</a> · <a href="https://aiweekly.co/ai-news-today/edition/2026-12-02">AI Weekly</a> · <a href="https://samonai.substack.com/p/ai-brief-december-1-2026">Sam on AI</a></p>
+    </div>
+  </details>
+</article>
+
+<!-- AI -->
+<h2>AI Innovations</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">TechCrunch · Gizmodo · GCN · The Neuron · Sam on AI · Anthropic · OpenAI · Safety · Update · Nov 30–Dec 1</p>
+    <h3>Anthropic Delays Pretraining of Its Next Frontier Model by at Least Six Weeks and Moves More Than 100 Staff to Safety Work; OpenAI Proposes Shared Safeguards Across AI Labs</h3>
+    <p class="crux">What's new since last edition: Anthropic has acted on the internal doubts reported last week. Dario Amodei's essay pushes the next pretraining run from November to January and calls for laws to set the pace of frontier development. OpenAI answered within hours with its own proposal.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>In an essay published November 30 titled "We Must Pace the Frontier, Part 2," Anthropic CEO Dario Amodei said pretraining of the company's next model will slip from November to January. He said the time will go to improving security around model weights and the quality of alignment. Gizmodo reports that Amodei said the delay was not caused by any safety or security incident. GCN notes the delay could be extended if Anthropic is not satisfied with its progress by January. Anthropic is moving more than 100 technical employees from pretraining, reinforcement learning and inference into alignment, security, monitoring and safeguards. As an experiment, it will also wait 14 days before using a newly trained frontier model to help build its successors. Smaller internal research is continuing. TechCrunch notes that critics point to a gap between this stance and Anthropic's lobbying. On December 1, The Neuron reported that OpenAI had proposed shared safety standards so that people keep control as AI systems become more capable. Anthropic also published four lattice-cryptography papers and said they have no practical effect on today's security systems.</p>
+    <p><strong>Impact on the tech industry:</strong> This is the first time a frontier lab has publicly delayed a training run for safety reasons. That puts pressure on Google, Meta, xAI and Chinese labs to explain their own pace, and it may give competitors a temporary lead in capability. Cloud partners that planned around Anthropic's compute use will see a gap. Watch whether OpenAI's proposal attracts other labs, whether Congress picks up Amodei's call for legislation, and whether the delay runs past January.</p>
+    <p><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">Read source: TechCrunch</a> · <a href="https://gizmodo.com/anthropic-delays-next-ai-model-training-as-sabotage-allegations-swirl-2000846921">Gizmodo</a> · <a href="https://gcn.com/anthropic-delays-next-claude-model/23710/">GCN</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Amodei essay</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/">The Neuron</a> · <a href="https://samonai.substack.com/p/ai-brief-december-1-2026">Sam on AI</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Investing.com (Reuters) · Startup Fortune · DeepSeek · Open Models · Dec 3</p>
+    <h3>DeepSeek Sets Out When It Would Keep Its Most Capable Models From Public Download, a Shift for China's Best-Known Open-Weight Lab</h3>
+    <p class="crux">The new policy puts models in three tiers. A seven-member ethics committee must approve the release of any model that beats the strongest existing open model, so DeepSeek's best models could stay internal.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Reuters reported from Beijing on December 3 that DeepSeek has set out the conditions under which it would not release its most advanced models for public download. The report links the move to growing concern that AI breakthroughs could cause widespread harm. Startup Fortune reports that the policy sorts models into three tiers and requires a seven-member ethics committee to approve the release of anything that outperforms the strongest open model. In practice, DeepSeek can keep its best model closed and release the second-best openly, which is roughly how US labs already operate. As recently as early November, a DeepSeek engineer said at the World Internet Conference in Wuzhen that the company would keep open-sourcing models. Earlier models remain available, because DeepSeek's R1 weights were released under the MIT License, which cannot be revoked for copies already downloaded. In 2025, the US standards agency NIST found that DeepSeek's R1-0528 complied with 94% of overtly malicious requests that used common jailbreaks, compared with 8% for US reference models. Separately, AI Weekly reports that DeepSeek released Math-V2 on November 30, an open-weight model with IMO gold-level performance.</p>
+    <p><strong>Impact on the tech industry:</strong> Developers and startups worldwide have relied on free Chinese frontier weights as a low-cost alternative to US APIs, and that supply may now dry up at the top end. The policy also weakens the argument in US policy debates that China will open-source everything. Watch which tier DeepSeek's next flagship lands in, and whether Qwen, Kimi and Z.ai adopt similar rules.</p>
+    <p><a href="https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966">Read source: Investing.com (Reuters)</a> · <a href="https://startupfortune.com/deepseek-says-it-may-withhold-its-most-capable-models-from-open-release-over-safety-risks/">Startup Fortune</a> · <a href="https://aiweekly.co/ai-news-today/edition/2026-11-30">AI Weekly</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">CASRAI · Hello Growth · Dev.to (AI Daily Digest) · EU · Regulation · Dec 1–2</p>
+    <h3>EU AI Act Milestone Takes Effect: Older Generative AI Systems Must Now Mark Their Output, and Two Bans on Unlawful Synthetic Imagery Apply</h3>
+    <p class="crux">On December 2, the grace period ended for machine-readable marking of AI-generated content from generative AI systems released before August 2026. Two new prohibitions on non-consensual synthetic imagery also took effect in all 27 member states.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Two EU AI Act milestones took effect on December 2, CASRAI reports. First, the grace period under Article 50(2) has ended for generative and general-purpose AI systems placed on the market before August 2, 2026, so their outputs must now carry machine-readable marking. Second, two Article 5 prohibitions on unlawful synthetic imagery now apply to developers, universities and publishers. Both changes come from the Digital Omnibus on AI, which amended the original Act and entered into force in July. The general transparency duties already applied from August 2, and the Omnibus gave older systems until this week to comply. The Dev.to AI Daily Digest notes that Anthropic's text watermarking for Claude, based on a variant of SynthID-Text, is one way to meet the marking requirement. It adds that Anthropic says other major developers have signed the same Code of Practice and will ship their own marks. Hello Growth's December timeline lists the new prohibitions and marking requirement as a key compliance date for businesses using generative AI in the EU.</p>
+    <p><strong>Impact on the tech industry:</strong> Any model provider or app serving EU users now needs output marking in production, including older systems that were exempt until now. That benefits watermarking and content-provenance vendors and adds work for smaller open-model hosts. Watch for the first enforcement actions, differences between national regulators, and whether marking schemes from different labs work together.</p>
+    <p><a href="https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026">Read source: CASRAI</a> · <a href="https://hellogrowth.ai/en/blog/ai-news-december-2026">Hello Growth</a> · <a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-1-2026-anthropic-hits-the-brakes-openai-proposes-a-superintelligence-3oj4">AI Daily Digest</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- DISRUPTIVE -->
+<h2>Emerging &amp; Disruptive Tech</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">Geopolitechs · CNBC · AI News Digest (Reuters via Seeking Alpha) · MiniMax · Huawei · China AI · Update · Nov 30–Dec 3</p>
+    <h3>MiniMax Releases a 2.74-Trillion-Parameter Model and Reports Running It on Huawei's Ascend 950DT; Tencent, Alibaba and ByteDance Reportedly Move 2027 Chip Budgets to Domestic Suppliers</h3>
+    <p class="crux">What's new since last edition: the November 19 remote-access rule is starting to change Chinese AI plans. MiniMax M4 appears to be the first major Chinese trillion-parameter model released since the rule took effect, and its technical report covers serving the model on Huawei chips.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Shanghai-based MiniMax released MiniMax M4 on December 3. According to Geopolitechs, the model has 2.74 trillion total parameters with 66 billion active per token, a one-million-token context window and native multimodal capabilities. Geopolitechs says it appears to be the first major trillion-parameter general-purpose model from a Chinese company since Washington's restrictions on remote access to advanced AI chips took effect on November 19. MiniMax reports total output of 1,589 tokens per second per chip on Huawei's Ascend 950DT, while keeping each user's output at 100 tokens per second. A Reuters report carried by Seeking Alpha says Tencent, Alibaba and ByteDance are moving their 2027 Nvidia budgets to domestic chips (Reported). CNBC writes that the BIS rule closes a loophole that let Chinese companies use Nvidia chips in data centers outside China, and it quotes an analyst who expects the gap between US and Chinese frontier models to widen through 2027, until domestic chips arrive in enough volume. Under the rule, shipments already in transit can be completed by December 21.</p>
+    <p><strong>Impact on the tech industry:</strong> If Chinese hyperscalers move their budgets to domestic chips, Nvidia loses future China revenue for good, and Huawei, Cambricon and Chinese packaging suppliers stand to gain. Benchmarks for serving on Ascend chips give Chinese buyers some reassurance about the switch. Watch independent M4 evaluations, whether Huawei can ship Ascend in volume, and whether the December 21 cutoff for in-transit shipments leaves stranded inventory.</p>
+    <p><a href="https://www.geopolitechs.org/p/minimax-m4-chinas-first-trillion">Read source: Geopolitechs</a> · <a href="https://cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html">CNBC</a> · <a href="https://aienews.org/digest/2026-12-02/">AI News Digest</a> · <a href="https://www.cov.com/en/news-and-insights/insights/2026/12/us-department-of-commerce-publishes-interim-final-rule-addressing-remote-access-to-advanced-semiconductors-and-rescinding-the-ai-diffusion-rule">Covington</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">AI Weekly · Nvidia · Cerebras · Inference · Dec 1–2</p>
+    <h3>Nvidia and Cerebras, Usually Rivals, Agree to Split AI Agent Inference Between Their Hardware; Nvidia Also Unveils Nemotron 4 Open-Weight Models</h3>
+    <p class="crux">In the multiyear collaboration, Nvidia GB300 NVL72 systems process prompts and Cerebras CS-3 wafer-scale systems generate the output tokens. Nvidia's Dynamo software moves the data between the two.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>On December 1, Cerebras and Nvidia announced a multiyear collaboration to split inference for AI agents across their competing hardware, AI Weekly reports. AI inference has two stages: prefill, which processes the prompt, and decode, which generates the response token by token. Under the arrangement, Nvidia GB300 NVL72 rack systems handle prefill and Cerebras CS-3 wafer-scale systems handle decode. Nvidia's Dynamo inference software moves the model's working state (its key-value caches) between the two systems over RDMA networking, using a Cerebras component called KVPortal. Splitting the stages lets each one run on the hardware best suited to it. Nvidia's GPUs are strong at the compute-heavy prefill stage, while Cerebras has promoted its wafer-scale chips for fast token generation, which matters for agents that make many calls in a row. AI Weekly also reports that Nvidia unveiled its Nemotron 4 family of open-weight frontier models in Ultra, Super and Lightning sizes. In a separate item, it reports that, according to The Information, OpenAI is on track to burn about $45 billion in cash this year (Reported).</p>
+    <p><strong>Impact on the tech industry:</strong> Nvidia is building partnerships with specialist chipmakers around its Dynamo software instead of just competing with them. That could pressure Groq, SambaNova and AMD to offer similar combined setups. For neoclouds and enterprises running agents, mixing hardware from different vendors becomes a supported option. Watch for published latency and cost figures, early cloud customers, and whether Dynamo becomes the standard layer for running inference across different hardware.</p>
+    <p><a href="https://aiweekly.co/ai-news-today/edition/2026-12-02">Read source: AI Weekly</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- VENDOR -->
+<h2>Vendor Releases &amp; Announcements</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">tbreak · Logicata · ITPro · The Singju Post · Eyssen · AI News Digest · AWS · re:Invent · Update · Dec 1–2</p>
+    <h3>AWS re:Invent: Garman Calls AI Agents the Cloud's "New Super Users," Launches Agent Governance Tools and Ergo, Amazon's First Open-Weight Model, and Makes DuckDB Central to AWS Analytics</h3>
+    <p class="crux">What's new since last edition: the keynote we flagged took place on December 1. Announcements included IAM for Agents, Greenlight, a DuckDB-powered Athena, Graviton5 and Trainium4. OpenAI and Anthropic managed agents are coming to Bedrock, and Sam Altman joined Garman on stage.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>At his December 1 keynote in Las Vegas, AWS CEO Matt Garman said AI agents are becoming the main users of cloud infrastructure. Most of his announcements dealt with how agents are governed, paid for and given access to data. AWS IAM for Agents gives each agent its own identity based on a customer's existing roles, and AWS Assurance now gathers compliance evidence on how agents are set up. AWS Greenlight, in preview, enforces rules on agents from outside the agent, so the agent cannot change them. AWS Context is now generally available, with support for data catalogued in Snowflake and Databricks in preview. AWS plans to make DuckDB SQL the standard SQL dialect across its analytics services. The preview of a DuckDB-powered Athena is up to twice as fast and up to 50% cheaper on jobs of 100 GB or more. On hardware, AWS showed Graviton5 and Trainium4 and new Nitro security hardware. Ergo, Amazon's first open-weight model, is reported at 1.1 trillion parameters and is available on Hugging Face. OpenAI's security models and managed agents from both OpenAI and Anthropic are coming to Bedrock.</p>
+    <p><strong>Impact on the tech industry:</strong> AWS is going after the agent-governance layer, which puts it in competition with Okta, CyberArk, Microsoft Entra and agent-platform startups. An open-weight Amazon model puts price pressure on Meta, Mistral and Chinese open models offered on Bedrock. Making DuckDB the standard is a direct challenge to Snowflake and Databricks on cost. Watch Ergo benchmarks, Trainium4 availability, and Bedrock agent pricing.</p>
+    <p><a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/">Read source: tbreak</a> · <a href="https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/">Logicata</a> · <a href="https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote">ITPro</a> · <a href="https://singjupost.com/transcript-aws-reinvent-2026-ceo-keynote-ft-matt-garman-sam-altman/">The Singju Post</a> · <a href="https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-1-2026-574">Eyssen</a> · <a href="https://killtheai.com/news/top-10-ai-news-today-december-2-2026/">KillTheAI</a> · <a href="https://aienews.org/digest/2026-12-02/">AI News Digest</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Salesforce (SEC filing) · Investing.com · FourWeekMBA · Salesforce · Earnings · Dec 2</p>
+    <h3>Salesforce Reports Record $11.6 Billion Quarter and Raises Guidance, but Shares Fall About 11% After Hours as It Stops Reporting Agentforce ARR</h3>
+    <p class="crux">Revenue rose 13%, with Informatica contributing $470 million. AI bookings rose 180%. Unlike last quarter, the release gives no annual recurring revenue figure for Agentforce and reports "agentic work units" instead.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Salesforce reported results on December 2 for its fiscal third quarter, which ended October 31. Revenue was $11.6 billion, up 13%, including $470 million from Informatica. Subscription and support revenue was $11.1 billion, up 14%. Current remaining performance obligation, a measure of contracted revenue due over the next year, was $33.6 billion, up 14%. Non-GAAP EPS was $4.14, up 27%, and non-GAAP operating margin was 36.4%. Free cash flow fell 33% to $1.5 billion. Salesforce completed a $25 billion accelerated share buyback that reduced its share count by 14%. It raised full-year revenue guidance to $46.25 to $46.40 billion. Investing.com reports that Marc Benioff said AI product bookings rose 180% and that consumption of Flex Credits, Salesforce's usage-based AI billing, rose about 150% from the previous quarter. Agentforce is now reported inside the Apps segment. FourWeekMBA notes the release gives no Agentforce ARR, after August's figure of more than $1.5 billion, and instead reports 7.2 billion agentic work units under a broader definition. Investing.com reports that shares fell 10.9% to $171.37 after hours.</p>
+    <p><strong>Impact on the tech industry:</strong> Last edition, Workday showed AI contract value growing. Salesforce reports strong AI usage but has dropped its clearest revenue metric, which renews doubts about how much money agents actually bring in for per-seat SaaS vendors. That helps outcome-priced competitors like Sierra. Watch ServiceNow's next disclosures, analyst rating changes, and whether Salesforce goes back to reporting ARR.</p>
+    <p><a href="https://www.sec.gov/Archives/edgar/data/0001108524/000110852426000258/crm-q3fy27xexhibit991.htm">Read source: Salesforce (SEC filing)</a> · <a href="https://www.investing.com/news/company-news/salesforce-q3-fy27-slides-record-results-ai-surge-shares-sink-on-outlook-93CH-5062908">Investing.com</a> · <a href="https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/">FourWeekMBA</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Hello Growth · Eyssen · Microsoft · Google · Pricing · Dec 1</p>
+    <h3>Microsoft Starts Selling 365 Copilot Without a Base Microsoft 365 License, and Google Automatically Redirects Gemini 2.5 API Calls to Newer Models at Their Prices</h3>
+    <p class="crux">Two December 1 changes affect AI budgets. Copilot no longer requires a Microsoft 365 subscription, and Microsoft now charges for the Copilot runtime in Foundry. Google's change means developers using older Gemini models now pay for, and get, newer ones.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Hello Growth's December business timeline reports that since December 1, Microsoft 365 Copilot and Microsoft 365 Copilot Business can be bought without a Microsoft 365 base subscription, through every sales channel and at the same price. Microsoft also started charging for the Copilot runtime in Foundry, which had been free. Compute costs $0.0994 per vCPU-hour and memory $0.0118 per GiB-hour, on top of model and tool usage. The same timeline says that early in December, Microsoft is rolling out Claude in Copilot within the EU Data Boundary. Also from December 1, Google redirects Gemini API calls for gemini-2.5-pro to Gemini 3.8 Flash and calls for gemini-2.5-flash to Gemini 3.5 Flash-Lite, charged at the new models' prices. Hello Growth also reports that prices for Gemini 4 Carbon and Argon are doubling. Eyssen notes that Google is asking developers to update model names in their code and review the migration guide, because the new models include changes that break compatibility with the API.</p>
+    <p><strong>Impact on the tech industry:</strong> Selling Copilot without a Microsoft 365 license lets Microsoft sell to companies that run Google Workspace and to frontline workers, which puts pressure on Google and on standalone AI assistants. Google's forced migration shows that model retirements can change prices without customers choosing to upgrade. FinOps and IT teams should check their Gemini integrations and Foundry agent costs. Watch how Google prices Workspace in response and how many customers buy standalone Copilot.</p>
+    <p><a href="https://hellogrowth.ai/en/blog/ai-news-december-2026">Read source: Hello Growth</a> · <a href="https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-1-2026-574">Eyssen</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- M&A -->
+<h2>Mergers, Acquisitions &amp; Funding</h2>
+<div class="grid">
+
+<article><details>
+  <summary>
+    <p class="meta">CNBC · Yahoo Finance · The Motley Fool · Tesla · SpaceX · M&amp;A · Reported · Dec 2–3</p>
+    <h3>Tesla and SpaceX Reportedly in "Heated Negotiations" to Announce a Merger by Christmas, Which Would Combine Companies Worth About $3.6 Trillion</h3>
+    <p class="crux">CNBC's David Faber reports that special committees at both companies are moving quickly. A merger would combine Tesla's self-driving and robotics businesses with SpaceX's rockets, Starlink and xAI, which SpaceX absorbed in February.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Sources told CNBC's David Faber on December 3 that Tesla and SpaceX are in "heated negotiations" and aim to announce a merger before Christmas (Reported). Special committees at each company are leading the talks. Musk says he is not involved in the negotiations because he is a conflicted party. CNBC puts SpaceX's market value at about $1.9 trillion and Tesla's at about $1.7 trillion. A deal would be the largest corporate merger ever and would need approval from a majority of outstanding shares. Yahoo Finance reports that Musk holds about 80% of SpaceX's voting power and roughly 20% of Tesla, that Tesla shares have risen nearly 14% since he confirmed the talks, and that the merger was not on the agenda for Tesla's December 3 shareholder meeting. The combined company would include Tesla's autonomy and robotics work along with SpaceX's launch, satellite internet and AI businesses. xAI, now part of SpaceX, also makes the coding agent Grok Build.</p>
+    <p><strong>Impact on the tech industry:</strong> Combining Musk's companies would create a vertically integrated AI, robotics and connectivity company. It could pool compute, data from vehicles and satellites, and capital in ways that OpenAI, Alphabet and Amazon would struggle to match. Expect questions about governance and conflicts of interest from Tesla's institutional shareholders and possibly regulators. Watch the exchange ratio, how much power independent directors have, and whether the shareholder vote passes.</p>
+    <p><a href="https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html">Read source: CNBC</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-race-strike-merger-173400047.html">Yahoo Finance</a> · <a href="https://www.fool.com/investing/2026/12/02/tesla-and-spacex-are-reportedly-in-merger-talks-here-s-which-stock-i-d-rather-own-ahead-of-a-deal/">The Motley Fool</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Yahoo Finance (Investing.com) · Cognition · Funding · Dec 3</p>
+    <h3>Cognition Raises More Than $3 Billion at a $78 Billion Valuation, Up From $48 Billion Two Months Ago, as Demand for AI Coding Agents Grows</h3>
+    <p class="crux">Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed led the round. Cognition, which makes Devin, recently launched Devin Bots, which let users run several AI agents on tasks at once.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Cognition AI announced on December 3 that it had raised more than $3 billion. The round values the San Francisco AI coding startup at $78 billion, including the new money, according to Investing.com via Yahoo Finance. Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners led the round. The valuation has risen quickly. The Wall Street Journal reported a round at $48 billion about two months ago, and TechCrunch reported a $1 billion raise at a $25 billion pre-money valuation about six months ago. Cognition recently launched Devin Bots, which lets users deploy multiple AI agents to work on tasks. The round comes as coding remains the clearest paid use of AI agents. In this same window, AWS put agent governance at the center of re:Invent, Amazon released Ergo with a focus on coding and agent tasks, and xAI kept shipping updates to its Grok Build coding agent.</p>
+    <p><strong>Impact on the tech industry:</strong> At $78 billion, Cognition is valued like a major software company. That pressures GitHub Copilot, Cursor and Anthropic's and OpenAI's own coding agents, and it lifts valuations across the developer-tools sector. Most of the money is likely to go to compute, which benefits cloud providers and inference suppliers. Watch for Cognition's revenue disclosures, its pricing per agent, and whether incumbent vendors bundle coding agents to keep customers.</p>
+    <p><a href="https://finance.yahoo.com/technology/ai/articles/cognition-ai-raises-3b-78b-184420249.html">Read source: Yahoo Finance (Investing.com)</a></p>
+  </div>
+</details></article>
+
+<article><details>
+  <summary>
+    <p class="meta">Bloomberg · TechCrunch · Business Standard · name.ai · Deals Roundup · Dec 1–2</p>
+    <h3>Deals Roundup: Jeff Dean's Discovery Loop Raises a $1.2 Billion Seed; India's Government Leads a $27 Million Round for Sovereign-Model Startup Soket AI</h3>
+    <p class="crux">Alphabet invested in its former chief scientist's new startup in one of the largest seed rounds ever. In India, the IndiaAI Mission provided most of Soket's round, largely as computing resources, after private VCs held back.</p>
+    <p class="more">Read more</p>
+  </summary>
+  <div class="detail">
+    <p>Bloomberg reports that Jeff Dean, formerly chief scientist at Google, said on December 2 that his new startup, Discovery Loop, has raised $1.2 billion, which Bloomberg calls one of the largest seed rounds ever. Radical Ventures and Khosla Ventures co-led, with Lightspeed, Kleiner Perkins and Alphabet also investing. The company did not disclose its valuation. TechCrunch reported on December 1 that India's government led a $27 million seed round for Bengaluru-based Soket AI, a 20-person startup building a sovereign Indian model. About $21 million is government support, mostly compute and storage provided through the IndiaAI Mission. The other $6 million comes from Bajaj Finserv, Pennant Technologies and Finvolve. Soket has released model weights on Hugging Face under Apache 2.0, is aiming for a trillion-parameter model in 2027, and is in talks to raise more than $200 million. According to Tracxn data cited by TechCrunch, India accounted for only 0.4% of global AI equity funding in the first nine months of the year. name.ai counted six AI rounds on December 1, totaling $545 million in disclosed amounts.</p>
+    <p><strong>Impact on the tech industry:</strong> Very large seed rounds for well-known researchers keep raising the price of AI talent and favor the investors who can write those checks. India's approach of supplying compute instead of cash is a model other governments pursuing sovereign AI may copy. Watch for Discovery Loop's research focus and Soket's $200 million round.</p>
+    <p><a href="https://bloomberg.com/news/articles/2026-12-02/former-google-ai-scientist-dean-raises-1-2-billion-ft-says">Read source: Bloomberg</a> · <a href="https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/">TechCrunch</a> · <a href="https://www.business-standard.com/amp/content/press-releases-ani/indiaai-mission-backed-startup-soket-ai-raises-usd-27-million-seed-round-to-build-frontier-ai-126120300780_1.html">Business Standard</a> · <a href="https://name.ai/insights/ai-funding-2026-12-01">name.ai</a></p>
+  </div>
+</details></article>
+
+</div>
+
+<!-- WATCH -->
+<h2>Watch List</h2>
+<div class="watch">
+<ul>
+  <li><strong>OpenAI's finances:</strong> OpenAI is reported to be struggling to close a $20 billion round at a $1.25 trillion valuation, and The Information reports it is on track to burn about $45 billion in cash this year (Reported). (<a href="https://killtheai.com/news/top-10-ai-news-today-december-2-2026/">KillTheAI, Dec 2</a> · <a href="https://aiweekly.co/ai-news-today/edition/2026-12-02">AI Weekly, Dec 2</a>)</li>
+  <li><strong>Anthropic in India:</strong> Anthropic plans an applied frontier AI lab in India, expected to open in early 2027, and is working with CERT-In on AI-driven cyber defense. (<a href="https://aninews.in/news/business/anthropic-plans-to-set-up-ai-lab-in-india-by-early-2027-work-with-government-agencies20261203174728/">ANI, Dec 3</a>)</li>
+  <li><strong>Google search data and AI training:</strong> Google reversed its AI training policy and will add a control that lets users keep their search history while opting out of its use for generative AI training. (<a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/">The Neuron, Dec 1</a>)</li>
+  <li><strong>Chip market forecast:</strong> WSTS expects the global chip market to grow 44% to $2.6 trillion next year on AI demand. (<a href="https://aienews.org/digest/2026-12-02/">AI News Digest (Nikkei Asia), Dec 2</a>)</li>
+  <li><strong>Data centers on military land:</strong> The US Army is opening nine bases to private AI data-center developers, and Japan's JERA is pitching Anthropic and Meta on data centers next to its power plants. (<a href="https://aiweekly.co/ai-news-today/edition/2026-11-30">AI Weekly, Nov 30</a>)</li>
+  <li><strong>Microsoft outage cost:</strong> CNBC reports that a Microsoft Outlook outage could cost nearly $500 million in lost revenue. (<a href="https://www.cnbc.com/technology/">CNBC, Dec 2</a>)</li>
+  <li><strong>Quantum in India:</strong> IonQ and C-DAC signed an MoU covering trapped-ion quantum access through C-DAC's Qniverse platform and possible integration with India's high-performance computing infrastructure. (<a href="https://thequantuminsider.com/2026/12/03/ionq-cdac-mou-quantum-computing-india/">The Quantum Insider, Dec 3</a>)</li>
+  <li><strong>Consumer AI devices:</strong> Anthropic released a Claude app for Apple Watch, while iOS 27.3 cuts daily Siri AI usage limits by up to 94%. (<a href="https://daily.rclabs.in/day/2026-12-02">RC Labs, Dec 2</a>)</li>
+  <li><strong>Backlash against smart glasses:</strong> WIRED counted more than two dozen venues restricting Meta's camera-equipped Ray-Ban glasses, from shops in the Netherlands to schools in Victoria, Australia. (<a href="https://aiweekly.co/ai-news-today/edition/2026-11-30">AI Weekly, Nov 30</a>)</li>
+  <li><strong>Deadline for in-transit chip shipments:</strong> Under the BIS remote-access rule, shipments already in transit on November 19 must be completed by December 21. (<a href="https://www.cov.com/en/news-and-insights/insights/2026/12/us-department-of-commerce-publishes-interim-final-rule-addressing-remote-access-to-advanced-semiconductors-and-rescinding-the-ai-diffusion-rule">Covington, Dec 1</a>)</li>
+</ul>
+</div>
+<!--CONTENT END-->
+<footer>Daily Tech Dose · Generated Dec 3, 2026 4:50 PM EST by Claude · <a href="./">Past editions</a> · Items marked "Reported" or "Rumor" are unconfirmed</footer>
+</div>
+<script>
+(function(){
+  var OWNER='BejoyKa', REPO='mydocs', WF='daily-refresh.yml', KEY='dtd_gh_token';
+  var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/actions/workflows/'+WF;
+  var GH_PAGE='https://github.com/'+OWNER+'/'+REPO+'/actions/workflows/'+WF;
+  var box=document.getElementById('refresh');
+  if(!box || /\/archive\//.test(location.pathname)) return;   // only on today's page
+  box.hidden=false;
+  var btn=document.getElementById('fetchBtn'), msg=document.getElementById('fetchMsg'),
+      form=document.getElementById('pwForm'), pw=document.getElementById('pwInput'),
+      remember=document.getElementById('pwRemember');
+  var token='';
+  function saved(){ try{return localStorage.getItem(KEY)||'';}catch(e){return '';} }
+  function save(v){ try{ v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch(e){} }
+  function say(html){ msg.innerHTML=html; }
+  function sleep(ms){ return new Promise(function(r){setTimeout(r,ms);}); }
+  function b64(s){ return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);}); }
+  function gh(url,opt){
+    opt=opt||{}; opt.headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
+    return fetch(url,opt);
+  }
+  function stamp(doc){ var f=doc.querySelector('footer'); return f?f.textContent:''; }
+  var before=stamp(document);
+
+  async function unlock(password){
+    var r=await fetch('refresh-key.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('refresh-key.json is missing from the site');
+    var k=await r.json();
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(k.salt),iterations:k.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    try{
+      var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(k.iv)},aes,b64(k.ct));
+    }catch(e){ return ''; }                   // wrong password
+    return new TextDecoder().decode(pt);
+  }
+
+  function ask(){ form.hidden=false; pw.focus(); }
+  document.getElementById('pwCancel').onclick=function(){ form.hidden=true; say(''); };
+  form.onsubmit=async function(ev){
+    ev.preventDefault();
+    say('Unlocking...');
+    try{
+      var t=await unlock(pw.value);
+      if(!t){ say('Wrong password.'); pw.select(); return; }
+      token=t; if(remember.checked) save(t);
+      pw.value=''; form.hidden=true; run();
+    }catch(e){ say('Could not unlock: '+e.message); }
+  };
+  btn.onclick=function(){ token=token||saved(); token?run():ask(); };
+
+  async function run(){
+    btn.disabled=true;
+    var t0=Date.now(), since=new Date(t0-60000).toISOString();
+    function el(){ var s=Math.round((Date.now()-t0)/1000); return Math.floor(s/60)+'m '+('0'+s%60).slice(-2)+'s'; }
+    try{
+      say('Starting...');
+      var r=await gh(API+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+      if(r.status===401||r.status===403||r.status===404){
+        var why=''; try{ why=(await r.json()).message||''; }catch(e){}
+        token=''; save(''); btn.disabled=false;
+        say('GitHub refused the token ('+r.status+(why?': '+why.replace(/</g,'&lt;'):'')+'). '+
+          (r.status===401?'The token is invalid or expired.':r.status===404?'The token cannot see the mydocs repository.':'The token is missing the Actions: Read and write permission on mydocs.')+
+          ' Make a new token and refresh-key.json.');
+        return;
+      }
+      if(r.status!==204) throw new Error('GitHub said '+r.status);
+      var run=null;
+      for(var i=0;i<20 && !run;i++){            // find the run we just started
+        await sleep(3000);
+        var lr=await (await gh(API+'/runs?event=workflow_dispatch&per_page=5&created=%3E%3D'+since)).json();
+        run=(lr.workflow_runs||[])[0]||null;
+      }
+      if(!run) throw new Error('could not find the started run');
+      var link=' <a href="'+run.html_url+'" target="_blank" rel="noopener">details</a>';
+      while(run.status!=='completed'){
+        say('Claude is researching and writing today\'s edition... '+el()+link+'<br>Usually 3 to 10 minutes.');
+        await sleep(10000);
+        run=await (await gh(run.url)).json();
+      }
+      if(run.conclusion!=='success'){
+        btn.disabled=false;
+        return say('The refresh failed ('+run.conclusion+'). The current edition is unchanged.'+link);
+      }
+      for(var j=0;j<40;j++){                     // wait for GitHub Pages to publish
+        say('Edition written. Publishing the page... '+el());
+        await sleep(10000);
+        try{
+          var html=await (await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text();
+          var doc=new DOMParser().parseFromString(html,'text/html');
+          if(stamp(doc)&&stamp(doc)!==before){ say('Done. Loading the new edition...'); location.replace(location.pathname+'?t='+Date.now()); return; }
+        }catch(e){}
+      }
+      btn.disabled=false; say('The edition was written but the page has not updated yet. Reload in a minute.');
+    }catch(e){
+      btn.disabled=false;
+      say('Could not refresh: '+e.message+'. You can also <a href="'+GH_PAGE+'" target="_blank" rel="noopener">run it on GitHub</a>.');
+    }
+  }
+  var forget=document.createElement('div');
+  forget.innerHTML='<button type="button" class="link">forget on this device</button>';
+  forget.firstChild.onclick=function(){ token=''; save(''); say('Forgotten on this device.'); forget.hidden=true; };
+  forget.hidden=!saved(); box.appendChild(forget);
+})();
+</script>
+</body>
+</html>
